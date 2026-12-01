@@ -1,0 +1,6 @@
+Final packaging date: 2026-11-18.
+Reproducibility source: JMSCOWA_Section3_Appendices_Python_Reproducibility.zip.
+Figure 1 final style: Figure_1_final_Ymin60_Ymax100.py and matching PNG.
+Figure 2/3 final publication-quality style: Figure_2_3_Word_HiRes.py and Figures_2_3_Word_HiRes.zip.
+Numerical grids and baseline included are from the original seeded Monte Carlo reproduction, with 10,000 pilot and 1,000,000 main paths.
+Plotting versions with cross markers, K/K0 axis, or older 2-panel Figure 1 are intentionally excluded.

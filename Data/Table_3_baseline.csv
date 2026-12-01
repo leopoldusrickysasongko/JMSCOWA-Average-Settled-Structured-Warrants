@@ -1,0 +1,13 @@
+Method,Call,Put
+"Sasongko et al. [10] MC (Put is parity-inferred, not independent)",98.2946,
+Moment-matched lognormal,98.2707430850333,197.9302483785266
+Ju sixth-order expansion,98.27074982769439,197.93025512118692
+Curran sophisticated approximation,98.27074984625008,197.93025513974263
+Control-variate MC,98.27090338885024,197.9303529797758
+Terminal-price BS (different payoff),100.00002845584976,199.2595937426724
+First-order Gaussian-conditioning lower,97.82206425176585,197.4815695452584
+Vorst geometric-payoff lower,98.1858516851779,197.84535697867042
+Geometric-conditioning Jensen lower,98.27072885764784,197.93023415114038
+Conditional Cauchy-Schwarz upper,98.27091273004056,197.9304180235331
+Stochastic-strike feasible upper,98.71553176456902,198.37503705806157
+Nielsen-Sandmann deterministic-strike upper,98.715592682342,198.37509797583454

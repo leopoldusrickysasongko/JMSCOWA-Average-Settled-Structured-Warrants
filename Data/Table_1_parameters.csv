@@ -1,0 +1,12 @@
+Parameter,Value
+Underlying price S0,10000.0
+Strike K,10628.325
+r,0.025
+q,0.0
+sigma,0.24982
+m,5
+delta t,0.004
+conversion ratio,5.0
+To,0.5
+Te,0.504
+Tp,0.516

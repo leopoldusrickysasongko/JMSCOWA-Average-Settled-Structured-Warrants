@@ -1,0 +1,21 @@
+RUN /opt/pyvenv/bin/python /mnt/data/JMSCOWA_GitHub_Ready/Code/table_4_accuracy.py --data /mnt/data/JMSCOWA_GitHub_Ready/Data
+                   Scenario Warrant  Max_absolute_difference_IDR  Max_relative_error_pct  Max_abs_z  Cells_abs_z_gt_2
+                   Baseline    Call                     0.000160                0.000163   1.017108                 0
+                   Baseline     Put                     0.000105                0.000053   0.663381                 0
+       Moneyness–Volatility    Call                     0.001683                0.003931   3.963085                 6
+       Moneyness–Volatility     Put                     0.001358                0.008624   5.542068                 3
+Observation Time–Volatility    Call                     0.001188                0.004016   7.620297                10
+Observation Time–Volatility     Put                     0.000740                0.000283   2.407456                 1
+RUN /opt/pyvenv/bin/python /mnt/data/JMSCOWA_GitHub_Ready/Code/figure_1_final.py
+Saved /mnt/data/JMSCOWA_GitHub_Ready/Figures/Figure_1_Distributional_Diagnostics_600DPI.png
+Saved /mnt/data/JMSCOWA_GitHub_Ready/Figures/Figure_1_Distributional_Diagnostics_900DPI.png
+Saved /mnt/data/JMSCOWA_GitHub_Ready/Figures/Figure_1_Distributional_Diagnostics_Vector.svg
+RUN /opt/pyvenv/bin/python /mnt/data/JMSCOWA_GitHub_Ready/Code/figure_2_3_final.py
+/mnt/data/JMSCOWA_GitHub_Ready/Figures/Figure_2_Moneyness_Volatility_600DPI.png 355686
+/mnt/data/JMSCOWA_GitHub_Ready/Figures/Figure_2_Moneyness_Volatility_900DPI.png 592751
+/mnt/data/JMSCOWA_GitHub_Ready/Figures/Figure_2_Moneyness_Volatility_Vector.svg 76466 blanks 11
+/mnt/data/JMSCOWA_GitHub_Ready/Figures/Figure_3_Time_Volatility_600DPI.png 367433
+/mnt/data/JMSCOWA_GitHub_Ready/Figures/Figure_3_Time_Volatility_900DPI.png 612927
+/mnt/data/JMSCOWA_GitHub_Ready/Figures/Figure_3_Time_Volatility_Vector.svg 80129 blanks 2
+RUN /opt/pyvenv/bin/python /mnt/data/JMSCOWA_GitHub_Ready/Code/validate_outputs.py --out /mnt/data/JMSCOWA_GitHub_Ready/Data
+PASS: all analytical, Appendix A/B, MC-grid, and effective-time numerical regression checks.

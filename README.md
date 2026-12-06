@@ -1,4 +1,4 @@
-# JMSCOWA — Reproducible computational code and figures (updated 06 December 2026)
+# JMSCOWA — Supplementary Materials, Reproducible Code, Data, and Figures (updated 6 December 2026)
 
 Paper: **A Closed-Form Lognormal Approximation and an Effective GBM Time for Average-Settled Structured Warrants**.
 

@@ -1,10 +1,10 @@
-# JMSCOWA — Reproducible computational code and figures (updated 1 December 2026)
+# JMSCOWA — Reproducible computational code and figures (updated 06 December 2026)
 
 Paper: **A Closed-Form Lognormal Approximation and an Effective GBM Time for Average-Settled Structured Warrants**.
 
 ## Supplementary Material — Appendices A and B
 
-The supplementary material accompanies the manuscript entitled **“A Closed-Form Lognormal Approximation and an Effective GBM Time for Average-Settled Structured Warrants”**, published in the *Journal of Mathematics and Scientific Computing with Applications (JMSCOWA)*, Vol. 7, No. 2 (2026), Manuscript ID 1733.
+The supplementary material accompanies the manuscript entitled **“A Closed-Form Lognormal Approximation and an Effective GBM Time for Average-Settled Structured Warrants”**, accepted for publication in the *Journal of Mathematics and Scientific Computing with Applications (JMSCOWA)*, Vol. 7, No. 2 (2026), Manuscript ID 1733.
 
 - **[Supplementary Appendices A and B (PDF)](JMSCOWA%20Supplementary%20Material%20Appendices%20A-B.pdf)** — the complete supplementary document.
 - **[Supplementary Appendices A and B (LaTeX Source)](JMSCOWA%20Supplementary%20Material%20Appendices%20A-B.tex)** — the editable LaTeX source used for typesetting.
@@ -112,7 +112,7 @@ versions preserve the same scientific panels and numerical annotations.
 
 ## Publication notes
 
-This package contains only numerical code and hypothetical/simulated research data.
+This repository contains supplementary mathematical appendices, numerical code, figures, and hypothetical or simulation-generated research data.
 Do not upload private API credentials. For exact binary equality of Monte Carlo
 outputs, versions and implementation details of the RNG/numerical libraries may
 also matter; the source includes fixed seeds, input parameters, sample sizes,

@@ -1,0 +1,245 @@
+% JMSCOWA supplementary appendices
+% Single-file LaTeX source: compile with pdfLaTeX (Overleaf: pdfLaTeX)
+% Based faithfully on the author's four-page Appendix A dan B.pdf (6 Dec 2026).
+% Original equation labels (A.2.1)-(A.3.3), (B.1.1)-(B.2.3) are preserved.
+% Each appendix starts on a new page; page numbers are A.1, A.2, ... and B.1, B.2, ...
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{booktabs,tabularx,array}
+\usepackage{caption}
+\captionsetup[table]{font=small,labelfont=bf,labelsep=period,justification=centering,singlelinecheck=true}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{needspace}
+\usepackage{setspace}
+\usepackage{enumitem}
+\geometry{left=24mm,right=24mm,top=27mm,bottom=25mm,headheight=27pt,headsep=12pt,footskip=13mm}
+\definecolor{journalgray}{RGB}{70,79,90}
+\definecolor{journalblue}{RGB}{24,84,111}
+\setstretch{1.06}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{6pt}
+\setlength{\belowdisplayshortskip}{6pt}
+\allowdisplaybreaks[1]
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\large\bfseries\color{black}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{black}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{black}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{7pt}{2pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Supplementary Appendices A and B - A Closed-Form Lognormal Approximation and an Effective GBM Time for Average-Settled Structured Warrants},pdfauthor={Leopoldus Ricky Sasongko, Vincentius Pramudya Ananta, Ekaristi Montoh, Bambang Susanto, Robiyanto},pdfsubject={JMSCOWA Supplementary Material, manuscript 1733}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{journalgray}Journal of Mathematics and Scientific Computing with Applications\\[-1pt]{\scriptsize E-ISSN 2798-5776 \quad | \quad Vol. 7, No. 2 (2026) \quad | \quad Supplementary Material}}
+\fancyhead[R]{}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.2pt}
+\fancyfoot[L]{\scriptsize\color{journalgray}Sasongko et al. \quad | \quad Supplementary Appendices A and B}
+\fancyfoot[R]{\small\bfseries\color{journalgray}\thepage}
+\newcommand{\appheading}[2]{\section*{APPENDIX #1. #2}}
+\newcommand{\subapp}[1]{\subsection*{#1}}
+\newcommand{\subsubapp}[1]{\subsubsection*{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\pplus}[1]{\left(#1\right)^{+}}
+\newcommand{\call}{\mathrm{Call}}
+\begin{document}
+\renewcommand{\thepage}{A.\arabic{page}}
+\renewcommand{\thetable}{A.\arabic{table}}
+\setcounter{page}{1}
+\noindent{\scriptsize\color{journalblue}\bfseries SUPPLEMENTARY MATERIAL \quad | \quad MANUSCRIPT ID 1733}\par\vspace{3pt}
+{\small\bfseries A Closed-Form Lognormal Approximation and an Effective GBM Time for Average-Settled Structured Warrants}\par\vspace{7pt}
+\appheading{A}{IMPLEMENTATION OF THE JU [20] AND CURRAN [28] BENCHMARKS}
+\subapp{A.1. Common Framework and Baseline Parameters}
+The benchmark approximations and the pricing bounds in all appendices use the risk-neutral GBM model in Equation (2) with the observation times in Equation (4). The baseline parameters are $S_0=10{,}000$, $K=10{,}628.325$, $r=0.025$, $q=0$, $\sigma=0.24982$, $m=5$, $T_o=0.5$, $\Delta t=1/250$, $c_r=5$. The observation times are $t_i=T_o-(5-i)\Delta t$, $i=1,2,3,4,5$, giving $(t_1,t_2,t_3,t_4,t_5)=(0.484,0.488,0.492,0.496,0.500)$. Given that $\Cov^{\mathbb Q}(W^{\mathbb Q}(t_i),W^{\mathbb Q}(t_j))=\min(t_i,t_j)$ and by setting $m=5$, the arithmetic settlement average and the first two arithmetic moments are obtained from Section 2, as specified by (4), (11), and (13) respectively. For comparability with the baseline benchmarks, the numerical calculations adopt the payment-time simplification $T_p=T_o$, giving the discount factor $e^{-rT_o}$. All Put approximations and bounds are obtained from their corresponding Call values using Equation (39). The baseline first moment is $M_{1,5}=10123.759662243048$, and the discounted put--call parity difference is $-99.659505293493$. This common framework applies throughout both appendices unless otherwise stated.
+
+\subapp{A.2. Ju's Sixth-Order Expansion [20] Benchmark}
+The sixth-order terminology refers to retaining terms through order $\sigma^6$, equivalently third order in $v=\sigma^2$. The following cumulant-based implementation specifies the expansion used in the numerical reconstruction. Set $a_i=S_0e^{(r-q)t_i}/5$, then
+\begin{equation}\tag{A.2.1}
+A_5=\sum_{i=1}^{5}a_i\exp\!\left(\sqrt{v}\,W^{\mathbb Q}(t_i)-\frac{vt_i}{2}\right).
+\end{equation}
+For each positive integer $n$, the exact raw moment is
+\begin{equation}\tag{A.2.2}
+M_{n,5}(v)=\sum_{i_1,\ldots,i_n=1}^{5}\left(\prod_{k=1}^{n}a_{i_k}\right)
+\exp\!\left[v\sum_{1\le k<\ell\le n}\min(t_{i_k},t_{i_\ell})\right].
+\end{equation}
+All sums in Equation (A.2.2) use the actual late-starting dates in $(t_1,t_2,t_3,t_4,t_5)$.
+
+Let $X=\ln A_5$. Its cumulant-generating function is $H(u,v)=\ln\E^{\mathbb Q}[A_5^u]$. Expanding in powers of $v$ gives
+\begin{equation}\tag{A.2.3}
+H(u,v)=H_0(u)+vH_1(u)+v^2H_2(u)+v^3H_3(u)+O(v^4).
+\end{equation}
+The coefficients are determined from
+\begin{equation}\tag{A.2.4}
+H_k(n)=[v^k]\ln M_{n,5}(v),
+\end{equation}
+where $[v^k]$ denotes coefficient extraction, and $H_0(u)=u\ln(\sum_{i=1}^{5}a_i)$. For $k\ge1$, $H_k(u)$ is a polynomial of degree at most $k+1$, with $H_k(0)=0$. Accordingly, its coefficients are obtained by polynomial interpolation at $n=0,1,2,\ldots,k+1$, based on the exact raw moments in Equation (A.2.2), with $M_{0,5}(v)=1$. Thus, only raw moments through order four are required for the expansion through $v^3$. The resulting truncated cumulants of $X$ are
+\begin{equation}\tag{A.2.5}
+\kappa_j^{(6)}=\left.\frac{\partial^j}{\partial u^j}\sum_{k=0}^{3}v^kH_k(u)\right|_{u=0},\qquad j=1,2,3,4.
+\end{equation}
+The moment-matched lognormal parameters are $v_{A,5}=\ln(M_{2,5}/M_{1,5}^2)$ and $\mu_{A,5}=\ln M_{1,5}-v_{A,5}/2$. Let $\mu_{A,5}^{(6)}$ and $v_{A,5}^{(6)}$ denote their expansions through $v^3$. Define $\delta_1=\kappa_1^{(6)}-\mu_{A,5}^{(6)}$, $\delta_2=\kappa_2^{(6)}-v_{A,5}^{(6)}$, $\delta_3=\kappa_3^{(6)}$, and $\delta_4=\kappa_4^{(6)}$. Writing $p(x)$ for the normal density with mean $\mu_{A,5}$ and variance $v_{A,5}$, and $p^{(j)}(x)$ for its $j$-th derivative with respect to $x$, the corresponding sixth-order density approximation is
+\begin{equation}\tag{A.2.6}
+p_J(x)=p(x)+\sum_{j=1}^{4}\frac{(-1)^j\delta_j}{j!}\,p^{(j)}(x).
+\end{equation}
+The cumulant corrections satisfy $\delta_1=O(v^2)$, $\delta_2=O(v^2)$, $\delta_3=O(v^2)$, and $\delta_4=O(v^3)$. Consequently, all products involving two or more cumulant corrections are of order $v^4$ or higher and are omitted. Equation (A.2.6) retains the linear cumulant corrections through order $v^3=\sigma^6$, consistently with the sixth-order truncation. For the Call payoff, put $y=\ln K$ and define
+\begin{equation}\tag{A.2.7}
+I_j=\int_y^{\infty}(e^x-K)p^{(j)}(x)\,dx.
+\end{equation}
+These integrals can be evaluated without numerical integration. Set $J_0=M_{1,5}\Phi(d_1)$, $J_\ell=-Kp^{(\ell-1)}(y)-J_{\ell-1}$, $\ell=1,2,3$, so that $I_j=-J_{j-1}$, where $d_1=(\mu_{A,5}+v_{A,5}-\ln K)/\sqrt{v_{A,5}}$ and $d_2=(\mu_{A,5}-\ln K)/\sqrt{v_{A,5}}$. The resulting Call approximation is
+\begin{equation}\tag{A.2.8}
+C_J=\frac{e^{-rT_o}}{c_r}\left[M_{1,5}\Phi(d_1)-K\Phi(d_2)
++\sum_{j=1}^{4}\frac{(-1)^j\delta_j}{j!}\,I_j\right].
+\end{equation}
+The corresponding Put approximation follows directly from Equation (39).
+
+\subapp{A.3. Curran's Sophisticated Geometric-Conditioning Approximation [28]}
+Curran [28] proposed a geometric-conditioning method for approximating arithmetic-average option prices. The sophisticated version decomposes the Call payoff into an analytically tractable component and a residual component. The latter uses a lognormal approximation fitted to the conditional moments of $A_5-G_5$ at $G_5=K$, with $G_5$ as in Equation (44).
+
+Since the arithmetic mean satisfies $A_5\ge G_5$, the Call payoff can be decomposed exactly as
+\begin{equation}\tag{A.3.1}
+(A_5-K)^+=(A_5-K)\mathbf1_{\{G_5\ge K\}}+(A_5-K)^+\mathbf1_{\{G_5<K\}}.
+\end{equation}
+The first component is evaluated analytically using the joint normality of the logarithmic fixing prices and $Y=\ln G_5$ under the risk-neutral GBM model. Writing $\mu_Y=\E^{\mathbb Q}[Y]$, $v_Y=\Var^{\mathbb Q}(Y)$, and $c_i=\Cov^{\mathbb Q}(\ln S(t_i),Y)$, we obtain
+\begin{equation}\tag{A.3.2}
+H=\frac{e^{-rT_o}}{c_r}\left[\frac{1}{5}\sum_{i=1}^{5}S_0e^{(r-q)t_i}
+\Phi\!\left(\frac{\mu_Y+c_i-\ln K}{\sqrt{v_Y}}\right)
+-K\Phi\!\left(\frac{\mu_Y-\ln K}{\sqrt{v_Y}}\right)\right].
+\end{equation}
+For the second component, define $\varepsilon=A_5-G_5\ge0$. Following Curran's sophisticated approximation, the conditional mean and variance of $\varepsilon$ are evaluated at $Y=\ln K$ and treated as constant throughout the region $G_5<K$.
+
+Let $\mu_i=\ln S_0+(r-q-\sigma^2/2)t_i$ denote the mean log-price at $t_i$, with $C_{ij}=\sigma^2\min(t_i,t_j)$. Define $c_i=\sum_{j=1}^5C_{ij}/5$, $\gamma_{ij}=C_{ij}-c_ic_j/v_Y$, $\widehat\mu_i=\mu_i+c_i(\ln K-\mu_Y)/v_Y$ and $M_i=\exp(\widehat\mu_i+\gamma_{ii}/2)$. The conditional mean and variance at $G_5=K$ are $\widehat a=\sum_{i=1}^5M_i/5$ and $\widehat v=\sum_{i=1}^5\sum_{j=1}^5M_iM_j(e^{\gamma_{ij}}-1)/25$. Because $G_5=K$ is fixed under this conditioning, the corresponding residual moments are $\widehat\mu_\varepsilon=\widehat a-K$ and $\widehat v_\varepsilon=\widehat v$. Following Curran's sophisticated approximation, these conditional residual moments are evaluated at $G_5=K$ and then held fixed when approximating the conditional distribution of $\varepsilon=A_5-G_5$ for $G_5=g<K$ by a lognormal distribution. The resulting parameters are $\omega_\varepsilon^2=\ln(1+\widehat v_\varepsilon/\widehat\mu_\varepsilon^2)$ and $\beta_\varepsilon=\ln\widehat\mu_\varepsilon-\omega_\varepsilon^2/2$. For $0<g<K$, define $d_1(g)=(\beta_\varepsilon-\ln(K-g)+\omega_\varepsilon^2)/\omega_\varepsilon$ and $d_2(g)=d_1(g)-\omega_\varepsilon$. The corresponding conditional payoff function is $L(g)=\widehat\mu_\varepsilon\Phi(d_1(g))-(K-g)\Phi(d_2(g))$. The sophisticated Curran approximation is then
+\begin{equation}\tag{A.3.3}
+C_{\mathrm{Cur}}=H+\frac{e^{-rT_o}}{c_r}\int_0^K L(g)f_{G_5}(g)\,dg,
+\end{equation}
+where $f_{G_5}$ denotes the lognormal density of $G_5$. The integral is evaluated numerically. The corresponding Put approximation follows directly from Equation (39).
+
+\subapp{A.4. Numerical Procedures and Benchmark Results}
+The Ju sixth-order approximation is evaluated by expanding the exact raw moments in powers of $v=\sigma^2$ through $v^3$, extracting the expansion coefficients, and applying polynomial interpolation to obtain the truncated cumulants. The correction integrals in Equation (A.2.7) are evaluated analytically using the recurrence relations provided immediately following the equation in Appendix A.2, without numerical integration. For Curran's sophisticated approximation, the analytical component in Equation (A.3.2) is evaluated in closed form, while the one-dimensional residual integral in Equation (A.3.3) is evaluated using adaptive Gauss--Kronrod quadrature. Numerical convergence is checked by tightening the integration tolerances and comparing the resulting prices.
+
+The resulting Call prices and the corresponding Put prices obtained from Equation (39) are reported to twelve decimal places in Table A.1. This precision distinguishes the closely matching benchmark estimates, whereas the corresponding results in Table 3 are reported to four decimal places. Both methods yield closely matching benchmark prices under the common framework and baseline parameters specified in Appendix A.1.
+
+\begin{table}[!htbp]\centering\small
+\caption{Numerical Reproduction of the Baseline Benchmark Prices}\label{tab:a1}
+\begin{tabular}{@{}lrr@{}}\toprule
+Method & Call & Put\\\midrule
+Ju sixth-order expansion & 98.270749827694 & 197.930255121187\\
+Curran approximation & 98.270749846250 & 197.930255139743\\\bottomrule
+\end{tabular}
+\end{table}
+
+% -------- Appendix B: independent pagination --------
+\clearpage
+\setcounter{page}{1}
+\renewcommand{\thepage}{B.\arabic{page}}
+\setcounter{table}{0}
+\renewcommand{\thetable}{B.\arabic{table}}
+\appheading{B}{LOWER AND UPPER BOUNDS FOR AVERAGE-SETTLED STRUCTURED WARRANTS}
+This appendix presents three lower bounds and three upper bounds for the exact arithmetic-average Call price under the common framework and baseline parameters specified in Appendix A.1. The geometric average $G_5$, its logarithm $Y=\ln G_5$, and the parameters $\mu_Y$, $v_Y$, $c_i$, and $\gamma_{ij}$ are defined in Appendix A.3. The bounds are derived independently using conditional Jensen's inequality, a first-order Gaussian projection, the arithmetic--geometric mean inequality, conditional Cauchy--Schwarz, and stochastic or deterministic strike allocations. All corresponding Put bounds follow from Equation (39).
+
+\subapp{B.1. Lower Bounds}
+\subsubapp{B.1.1. First-Order Gaussian-Conditioning Lower Bound}
+The following construction uses the conditioning principle underlying Rogers and Shi [29], with a first-order Gaussian projection employed to select a deterministic exercise threshold. It is a projection-based implementation of the conditional lower-bound approach, rather than a formula attributed directly to Rogers and Shi [29].
+
+For any deterministic threshold $y^*$, the positive-part payoff satisfies $(A_5-K)^+\ge(A_5-K)\mathbf1_{\{Y\ge y^*\}}$. A first-order Gaussian projection of $A_5$ onto $Y$ determines $y^*=\mu_Y+(K-M_{1,5})/b$ with $b=\Cov^{\mathbb Q}(A_5,Y)/v_Y=\sum_{i=1}^5(S_0e^{(r-q)t_i}c_i)/(5v_Y)>0$. Evaluating the truncated lognormal moments gives
+\begin{equation}\tag{B.1.1}
+L_{\mathrm{FA}}=\frac{e^{-rT_o}}{c_r}\left[\frac{1}{5}\sum_{i=1}^{5}S_0e^{(r-q)t_i}
+\Phi\!\left(\frac{\mu_Y+c_i-y^*}{\sqrt{v_Y}}\right)
+-K\Phi\!\left(\frac{\mu_Y-y^*}{\sqrt{v_Y}}\right)\right].
+\end{equation}
+The Gaussian projection is used only to select the threshold. The bound itself uses exact truncated expectations and therefore does not assume that the arithmetic average is normally distributed.
+
+\subsubapp{B.1.2. Vorst Geometric-Payoff Lower Bound}
+The geometric-average comparison follows the arithmetic--geometric mean argument used in geometric-average Asian-option pricing, as discussed by Vorst [26]. The arithmetic--geometric mean inequality gives $A_5\ge G_5$ pathwise. Consequently, $(A_5-K)^+\ge(G_5-K)^+$, yielding the geometric-average lower bound
+\begin{equation}\tag{B.1.2}
+L_V=\frac{e^{-rT_o}}{c_r}\left[e^{\mu_Y+v_Y/2}\Phi\!\left(\frac{\mu_Y+v_Y-\ln K}{\sqrt{v_Y}}\right)
+-K\Phi\!\left(\frac{\mu_Y-\ln K}{\sqrt{v_Y}}\right)\right].
+\end{equation}
+Unlike the other lower bounds, the Vorst bound is evaluated analytically without conditional arithmetic-average calculations.
+
+\subsubapp{B.1.3. Geometric-Conditioning Jensen Lower Bound}
+Following the conditional-expectation approach of Rogers and Shi [29] and Nielsen and Sandmann [33], conditioning on $Y$ and applying Jensen's inequality to the convex positive-part function gives
+\[
+\E^{\mathbb Q}[(A_5-K)^+]\ge \E^{\mathbb Q}[(\E^{\mathbb Q}[A_5\mid Y]-K)^+].
+\]
+Using the conditional lognormal moments defined in Appendix A.3, define
+\[
+a(y)=\frac15\sum_{i=1}^5\exp\!\left(\mu_i+\frac{c_i(y-\mu_Y)}{v_Y}+\frac{\gamma_{ii}}{2}\right).
+\]
+The geometric-conditioning Jensen lower bound is
+\begin{equation}\tag{B.1.3}
+L_{\mathrm{GC}}=\frac{e^{-rT_o}}{c_r}\int_{-\infty}^{\infty}(a(y)-K)^+f_Y(y)\,dy.
+\end{equation}
+Here $f_Y$ denotes the normal density with mean $\mu_Y$ and variance $v_Y$. This bound is based on exact conditional moments and does not require a lognormal approximation for the arithmetic average.
+
+\subapp{B.2. Upper Bounds}
+\subsubapp{B.2.1. Conditional Cauchy--Schwarz Upper Bound}
+The following bound combines exact conditional moments with the conditional Cauchy--Schwarz inequality. This approach follows the conditional-bounding framework of Rogers and Shi [29] and subsequent studies. The conditional-moment expression below is a direct application of the inequality, rather than a formula attributed verbatim to those articles.
+
+For any square-integrable random variable $X$, the identity $X^+=(X+|X|)/2$, with conditional Cauchy--Schwarz, implies
+\[
+\E^{\mathbb Q}[X^+\mid Y]\le\frac{\E^{\mathbb Q}[X\mid Y]+\sqrt{\E^{\mathbb Q}[X^2\mid Y]}}{2}.
+\]
+Applying this inequality to $X=A_5-K$, define the exact conditional variance
+\[
+w(y)=\frac{1}{25}\sum_{i=1}^5\sum_{j=1}^5 M_i(y)M_j(y)(e^{\gamma_{ij}}-1),
+\]
+where $M_i(y)=\exp(\mu_i+c_i(y-\mu_Y)/v_Y+\gamma_{ii}/2)$. The conditional Cauchy--Schwarz upper bound is
+\begin{equation}\tag{B.2.1}
+U_{\mathrm{GC-CS}}=\frac{e^{-rT_o}}{2c_r}\int_{-\infty}^{\infty}\left[a(y)-K+\sqrt{(a(y)-K)^2+w(y)}\right]f_Y(y)\,dy.
+\end{equation}
+All conditional moments in this expression are exact under GBM. The Cauchy--Schwarz inequality is the only bounding step.
+
+\subsubapp{B.2.2. Nielsen--Sandmann [33] Deterministic-Strike Upper Bound}
+Nielsen and Sandmann [33] developed exercise-price-dependent upper bounds for discretely monitored Asian options. The following deterministic strike-allocation construction follows this approach by decomposing the arithmetic-average payoff into a portfolio of individual European Call payoffs. A separate upper bound is obtained by allocating the aggregate strike among the five fixing prices.
+
+Let $k_i>0$ be deterministic strikes satisfying $\sum_{i=1}^5k_i=5K$. Then, $(A_5-K)^+\le\sum_{i=1}^5(S(t_i)-k_i)^+/5$. Each term has a GBM Call expectation. Evaluating each term gives
+\begin{equation}\tag{B.2.2}
+U_{\mathrm{NS}}=\inf\limits_{\substack{k_i>0,\;\sum_i k_i=5K}}\frac{e^{-rT_o}}{5c_r}
+\sum_{i=1}^{5}\bigl[S_0e^{(r-q)t_i}\Phi(d_{1,i})-k_i\Phi(d_{2,i})\bigr],
+\end{equation}
+where $d_{1,i}=[\ln(S_0/k_i)+(r-q+\sigma^2/2)t_i]/(\sigma\sqrt{t_i})$ and $d_{2,i}=d_{1,i}-\sigma\sqrt{t_i}$. The optimization is over deterministic strike allocations. The deterministic allocation is optimized subject to the aggregate strike constraint, distinguishing this construction from the stochastic-strike bound.
+
+\subsubapp{B.2.3. Thompson--Lord-Type Stochastic-Strike Upper Bound}
+Stochastic upper-bound constructions for arithmetic Asian options were developed by Thompson [31] and subsequently refined by Lord [32]. The formulation below uses a pathwise strike-allocation inequality within a conditional-lognormal framework. It is described as a Thompson--Lord-type construction, not as an exact reproduction of their original formulas.
+
+For arbitrary random strikes $k_i(Y)$ satisfying $\sum_{i=1}^5k_i(Y)=5K$ pathwise, subadditivity of the positive-part function gives
+\[
+(A_5-K)^+\le\frac15\sum_{i=1}^{5}(S(t_i)-k_i(Y))^+.
+\]
+Consider $k_i(y)=k_i^{\mathrm{NS}}+\lambda_i(y-\mu_Y)$, $\sum_{i=1}^5\lambda_i=0$, where $k_i^{\mathrm{NS}}$ denotes the deterministic allocation obtained in Section B.2.2. Conditional on $Y=y$, each fixing price is lognormal. Let $\mathcal C_i(y,k)$ denote the corresponding exact conditional expectation of $(S(t_i)-k)^+$, a piecewise function of $k$. Define $\mathcal C_i(y,k)=M_i(y)\Phi(d_{1,i})-k\Phi(d_{2,i})$ for $k>0$ and $\mathcal C_i(y,k)=M_i(y)-k$ for $k\le0$ with $d_{1,i}=[\ln(M_i(y)/k)+\gamma_{ii}/2]/\sqrt{\gamma_{ii}}$ and $d_{2,i}=d_{1,i}-\sqrt{\gamma_{ii}}$. The zero-variance case is interpreted by continuity. The stochastic-strike upper bound is
+\begin{equation}\tag{B.2.3}
+U_{\mathrm{TL}}=\inf_{\boldsymbol\lambda:\sum_i\lambda_i=0}
+\frac{e^{-rT_o}}{5c_r}\sum_{i=1}^{5}\int_{-\infty}^{\infty}\mathcal C_i(y,k_i(y))f_Y(y)\,dy.
+\end{equation}
+Each admissible coefficient vector yields a valid upper bound. In the numerical implementation, we restrict the affine strike allocations to a one-parameter subfamily defined by $k_i(y;\lambda)=k_i^{\mathrm{NS}}+\lambda(c_i-\bar c)(y-\mu_Y)/(s_c\sqrt{v_Y})$, where $\bar c$ and $s_c$ denote the mean and standard deviation of the five covariance coefficients $c_i$, respectively. The resulting optimized value, denoted by $U_{\mathrm{TL,feas}}$, is a feasible stochastic-strike upper bound and is not claimed to attain the unrestricted infimum in Equation (B.2.3).
+
+\subapp{B.3. Numerical Procedures and Bound Results}
+The six pricing bounds are evaluated using the framework and the baseline parameters specified in Appendix A.1. The numerical procedures follow the analytical conditioning and strike-allocation approaches discussed by Rogers and Shi [29], Nielsen and Sandmann [33], and the subsequent literature on discrete arithmetic Asian-option bounds. For the geometric-conditioning Jensen lower bound, the conditional exercise threshold is determined by solving $a(y)=K$ using Brent's root-finding method, after which the truncated lognormal expectations are evaluated analytically. The first-order Gaussian-conditioning and Vorst lower bounds are also evaluated analytically. The conditional Cauchy--Schwarz upper bound is computed using adaptive Gauss--Kronrod quadrature, with the integration domain subdivided at the conditional exercise threshold. Its numerical convergence is checked against a higher-precision adaptive integration. For the stochastic-strike upper bound, a feasible one-parameter affine allocation is optimized using bounded scalar minimization, with the conditional expectations evaluated by adaptive quadrature. The resulting value is a valid upper bound but is not asserted to attain the unrestricted infimum in Equation (B.2.3). The deterministic-strike upper bound is optimized by solving the first-order optimality conditions, which reduce to a scalar root-finding problem. Convexity of the objective in the strike allocations establishes global optimality for the deterministic-strike problem. The resulting Call and Put bounds are reported to twelve decimal places in Table B.1, whereas the corresponding results in Table 3 are reported to four decimal places.
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{Numerical lower and upper bounds for the baseline structured warrant}\label{tab:b1}
+\begin{tabular}{@{}lrr@{}}\toprule
+Bound & Call & Put\\\midrule
+First-order Gaussian-conditioning lower & 97.822064251766 & 197.481569545258\\
+Vorst geometric-payoff lower & 98.185851685178 & 197.845356978670\\
+Geometric-conditioning Jensen lower & 98.270728857648 & 197.930234151140\\
+Conditional Cauchy--Schwarz upper & 98.270912730041 & 197.930418023533\\
+Stochastic-strike feasible upper & 98.715531764569 & 198.375037058062\\
+Nielsen--Sandmann deterministic-strike upper & 98.715592682342 & 198.375097975834\\\bottomrule
+\end{tabular}
+\end{table}
+\end{document}

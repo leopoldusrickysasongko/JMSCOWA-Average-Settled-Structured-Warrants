@@ -2,6 +2,23 @@
 
 Paper: **A Closed-Form Lognormal Approximation and an Effective GBM Time for Average-Settled Structured Warrants**.
 
+## Supplementary Material — Appendices A and B
+
+The supplementary material accompanies the manuscript entitled **“A Closed-Form Lognormal Approximation and an Effective GBM Time for Average-Settled Structured Warrants”**, published in the *Journal of Mathematics and Scientific Computing with Applications (JMSCOWA)*, Vol. 7, No. 2 (2026), Manuscript ID 1733.
+
+- **[Supplementary Appendices A and B (PDF)](JMSCOWA%20Supplementary%20Material%20Appendices%20A-B.pdf)** — the complete supplementary document.
+- **[Supplementary Appendices A and B (LaTeX Source)](JMSCOWA%20Supplementary%20Material%20Appendices%20A-B.tex)** — the editable LaTeX source used for typesetting.
+
+**Appendix A — Implementation of the Ju and Curran Benchmarks**
+
+Provides mathematical formulations, implementation procedures, and high-precision numerical results for the Ju sixth-order expansion and Curran sophisticated geometric-conditioning approximation, including Table A.1.
+
+**Appendix B — Lower and Upper Bounds for Average-Settled Structured Warrants**
+
+Presents three lower bounds and three upper bounds, their mathematical formulations and numerical procedures, and high-precision results in Table B.1.
+
+The appendices provide supporting mathematical and numerical details referenced in the article. The computational code, simulation-generated data, and figures are maintained separately in the `Code/`, `Data/`, and `Figures/` directories.
+
 ## What's included
 
 - `Code/` — analytical moment matching and option pricing, effective GBM time, Monte Carlo and geometric-average control variates, Ju/Curran implementations, six pricing bounds, high-precision Appendix verification, Table 4 accuracy diagnostics, and **final** figure-rendering scripts.
